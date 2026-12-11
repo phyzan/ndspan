@@ -292,7 +292,7 @@ public:
 
         _data[0] = size_t((shape*...));
         NDSPAN_EXPAND(RANK, I,
-            assert(((shape >= 0 && (Base::RANK==0 || ((Base::SHAPE[I] > 0 ? shape == Base::SHAPE[I] : true)))) && ...) && "Runtime dims do not match template dims");
+            assert(((shape >= 0 && (Base::RANK==0 || ((Base::SHAPE[I] > 0 ? size_t(shape) == Base::SHAPE[I] : true)))) && ...) && "Runtime dims do not match template dims");
             ((_data[I+1] = size_t(shape)), ...);
         );
     }
